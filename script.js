@@ -4,9 +4,6 @@ const themeStorageKey = 'task-list-equipe.theme';
 function applyTheme(theme) {
     const dark = theme === 'dark';
     document.documentElement.dataset.theme = dark ? 'dark' : 'light';
-    const action = dark ? 'Ativar modo claro' : 'Ativar modo escuro';
-    themeToggle.textContent = action;
-    themeToggle.setAttribute('aria-label', action);
     themeToggle.setAttribute('aria-pressed', String(dark));
 }
 
