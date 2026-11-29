@@ -1,6 +1,5 @@
 const taskForm = document.querySelector('.task-form');
 const taskInput = document.querySelector('#new-task');
-const taskList = document.querySelector('.task-list');
 let nextTaskId = 0;
 
 taskForm.addEventListener('submit', (event) => {
@@ -27,7 +26,7 @@ taskForm.addEventListener('submit', (event) => {
 
     content.append(checkbox, label);
     item.append(content, badge);
-    taskList.append(item);
+    document.querySelector('.task-list').append(item);
     taskForm.reset();
     taskInput.focus();
     document.dispatchEvent(new Event('task:added'));
