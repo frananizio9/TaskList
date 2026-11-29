@@ -201,6 +201,7 @@ main {
 }
 
 .task-status {
+    margin-left: auto;
     font-size: 0.8rem;
     font-weight: 600;
     padding: 0.25rem 0.65rem;
@@ -208,6 +209,15 @@ main {
     background-color: var(--pending-bg);
     color: var(--pending-text);
     white-space: nowrap;
+}
+
+.task-remove {
+    background: var(--surface-color);
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    color: var(--text-main);
+    cursor: pointer;
+    padding: 0.35rem 0.6rem;
 }
 
 .task-item.completed .task-status {
