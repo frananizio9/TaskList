@@ -13,6 +13,21 @@
     --pending-text: #854d0e;
 }
 
+:root[data-theme="dark"] {
+    color-scheme: dark;
+    --bg-color: #0f172a;
+    --surface-color: #1e293b;
+    --primary-color: #93c5fd;
+    --primary-hover: #bfdbfe;
+    --text-main: #f8fafc;
+    --text-muted: #cbd5e1;
+    --border-color: #475569;
+    --success-bg: #14532d;
+    --success-text: #dcfce7;
+    --pending-bg: #713f12;
+    --pending-text: #fef9c3;
+}
+
 * {
     box-sizing: border-box;
     margin: 0;
@@ -67,6 +82,29 @@ body {
     color: var(--text-muted);
 }
 
+#theme-toggle {
+    margin-top: 0.75rem;
+    padding: 0.5rem 0.75rem;
+    border: 1px solid var(--primary-color);
+    border-radius: 8px;
+    background-color: var(--surface-color);
+    color: var(--primary-color);
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+#theme-toggle:hover {
+    border-color: var(--primary-hover);
+    color: var(--primary-hover);
+}
+
+button:focus-visible,
+input:focus-visible {
+    outline: 2px solid var(--primary-color);
+    outline-offset: 2px;
+}
+
 /* Main */
 main {
     flex: 1;
@@ -112,6 +150,10 @@ main {
 
 .task-form button:hover {
     background-color: var(--primary-hover);
+}
+
+:root[data-theme="dark"] .task-form button {
+    color: var(--bg-color);
 }
 
 /* Lista de Tarefas */
