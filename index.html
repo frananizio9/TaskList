@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Lista de Tarefas - Prática Gitflow</title>
     <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
 </head>
 <body>
     <header class="site-header">
@@ -32,6 +33,11 @@
 
         <section class="task-list-section" aria-labelledby="list-heading">
             <h2 id="list-heading">Minhas Tarefas</h2>
+            <div class="task-filters" role="group" aria-label="Filtrar tarefas por status">
+                <button type="button" data-filter="all" aria-pressed="true">Todas</button>
+                <button type="button" data-filter="pending" aria-pressed="false">Pendentes</button>
+                <button type="button" data-filter="completed" aria-pressed="false">Concluídas</button>
+            </div>
             <ul class="task-list">
                 <li class="task-item completed">
                     <div class="task-content">
@@ -57,5 +63,6 @@
             <p>Prática 1: Gitflow &bull; Engenharia de Software</p>
         </div>
     </footer>
+    <script src="formulario.js" defer></script>
 </body>
 </html>
