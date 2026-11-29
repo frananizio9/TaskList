@@ -1,3 +1,30 @@
+const themeToggle = document.querySelector('#theme-toggle');
+const themeStorageKey = 'task-list-equipe.theme';
+
+function applyTheme(theme) {
+    const dark = theme === 'dark';
+    document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+    themeToggle.setAttribute('aria-pressed', String(dark));
+}
+
+let savedTheme = 'light';
+try {
+    savedTheme = localStorage.getItem(themeStorageKey) === 'dark' ? 'dark' : 'light';
+} catch {
+    // O tema continua utilizável quando o armazenamento estiver indisponível.
+}
+applyTheme(savedTheme);
+
+themeToggle.addEventListener('click', () => {
+    const theme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+    applyTheme(theme);
+    try {
+        localStorage.setItem(themeStorageKey, theme);
+    } catch {
+        // A preferência não poderá ser restaurada nesta situação.
+    }
+});
+
 const taskList = document.querySelector('.task-list');
 const filterButtons = document.querySelectorAll('.task-filters button[data-filter]');
 let currentFilter = 'all';
